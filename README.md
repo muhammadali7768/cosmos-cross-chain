@@ -12,16 +12,17 @@ It demonstrates how to build **two sovereign blockchains** that communicate usin
 - Merchants can register with metadata.  
 - Users send `uUSD` across IBC and pay merchants.  
 - Payment history & receipts stored on-chain.  
-- Optional rewards module for loyalty points.  
+ 
 
 ---
 
-## 📂 Project Structure
+## 📁 Project Structure
 
-stablecoin-chain/ → Stablecoin minting & collateral management
-merchant-chain/ → Merchant registry & payments system
-relayer/ → IBC relayer configs (Hermes)
-scripts/ → scripts to run the chains smoothly
+| Directory | Purpose |
+|-----------|---------|
+| `stablecoin-chain/` | Stablecoin minting & collateral management |
+| `merchant-chain/` | Merchant registry & payments system |
+| `scripts/` | Scripts to run the chains smoothly |
 
 
 ---
