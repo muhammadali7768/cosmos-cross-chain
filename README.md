@@ -71,20 +71,25 @@ graph TB
 
 ## Manual Steps
 ### Add balance to relayer wallets:
+```
 merchant-chaind tx bank send alice cosmos1dzfgufjstjklxvu3y26q6ecza33u8un3zs9dz2 1000000stake --chain-id merchantchain --keyring-backend test
 
 
 stablecoin-chaind tx bank send alice cosmos14pyg4d3svsmhxf6vr27x336aj47397khad2kea 1000000stake --chain-id stablecoinchain
 
-
+```
 ### Create connection
+```
 hermes create connection --a-chain merchantchain --b-chain stablecoinchain
-
+```
 ### Create Channel
+```
 hermes create channel --a-chain merchantchain --a-connection connection-0 --a-port xpay --b-port payment --channel-version payment-1
-
+```
 ### Start Hermes
+```
 hermes start
+```
 
 
 
@@ -122,8 +127,9 @@ ignite scaffold query list-merchants --response Merchant --module merchant
 ignite scaffold message verify-merchant id status --module merchant
 ```
 ### Check IBC CONNECTION
+```
 merchant-chaind tx xpay check-ibc --from alice --output json
-
+```
 ### Update Stablecoinchain client port
 Edit this file and update the node port to 26671 ie (node = "tcp://localhost:26671")
 ```
