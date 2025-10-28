@@ -1,0 +1,18 @@
+syntax = "proto3";
+package merchantchain.merchant.v1;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+
+option go_package = "merchant-chain/x/merchant/types";
+
+// Params defines the parameters for the module.
+message Params {
+  option (amino.name) = "merchantchain/x/merchant/Params";
+  option (gogoproto.equal) = true;
+
+  repeated string admins = 1;
+
+  // default admin address
+  string default_admin = 2;
+}

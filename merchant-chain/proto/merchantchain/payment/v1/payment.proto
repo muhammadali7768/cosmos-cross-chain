@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package merchantchain.payment.v1;
+
+import "cosmos/base/v1beta1/coin.proto";
+import "cosmos_proto/cosmos.proto";
+import "gogoproto/gogo.proto";
+
+option go_package = "merchant-chain/x/payment/types";
+
+enum Status {
+  option (gogoproto.goproto_enum_prefix) = false;
+  UNKNOWN = 0;
+  PENDING = 1;
+  CONFIRMED = 2;
+  REFUNDED = 3;
+  FAILED = 4;
+}
+
+message Payment {
+  uint64 id = 1;
+  uint64 merchant_id = 2;
+  string payer = 3 [(cosmos_proto.scalar) = "cosmos.AddressString"]; //sender from stablecoin-chain
+  cosmos.base.v1beta1.Coin amount = 4 [(gogoproto.nullable) = false];
+  string description = 5;
+  Status status = 6 [(gogoproto.jsontag) = "status"];
+  int64 created_at = 7;
+  int64 settled_at = 8;
+  string tx_hash = 9; // IBC transaction
+}
+
+// message PaymentStatusData {
+//   option (cosmos.msg.v1.signer) = "creator";
+//   string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+//   uint64 payment_id = 2;
+//   Status status = 3  [(gogoproto.jsontag) = "status"];
+// }
+
+message PaymentAck {
+  uint64 payment_id = 1;
+  string tx_hash = 2;
+  bool success = 3; // true = confirmed, false = failed
+  string error_message = 4; // optional: reason if failed
+}

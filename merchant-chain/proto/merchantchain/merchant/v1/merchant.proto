@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package merchantchain.merchant.v1;
+
+import "cosmos_proto/cosmos.proto";
+import "gogoproto/gogo.proto";
+
+option go_package = "merchant-chain/x/merchant/types";
+
+enum Status {
+  option (gogoproto.goproto_enum_prefix) = false;
+  UNKNOWN = 0;
+  PENDING = 1;
+  VERIFIED = 2;
+  REJECTED = 3;
+  SUSPENDED = 4;
+  DEACTIVATED = 5;
+}
+
+message Merchant {
+  uint64 id = 1;
+  string creator = 2 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  string name = 3;
+  string website = 4;
+  string address = 5;
+  string city = 6;
+  string country = 7;
+  Status status = 8 [(gogoproto.jsontag) = "status"];
+  string stablecoin_address = 9 [
+    (cosmos_proto.scalar) = "cosmos.AddressString",
+    (gogoproto.jsontag) = "stablecoin_address"
+  ];
+}

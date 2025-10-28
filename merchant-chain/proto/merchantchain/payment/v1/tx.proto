@@ -1,0 +1,73 @@
+syntax = "proto3";
+
+package merchantchain.payment.v1;
+
+import "amino/amino.proto";
+import "cosmos/base/v1beta1/coin.proto";
+import "cosmos/msg/v1/msg.proto";
+import "cosmos_proto/cosmos.proto";
+import "gogoproto/gogo.proto";
+import "merchantchain/payment/v1/params.proto";
+
+option go_package = "merchant-chain/x/payment/types";
+
+// Msg defines the Msg service.
+service Msg {
+  option (cosmos.msg.v1.service) = true;
+
+  // UpdateParams defines a (governance) operation for updating the module
+  // parameters. The authority defaults to the x/gov module account.
+  rpc UpdateParams(MsgUpdateParams) returns (MsgUpdateParamsResponse);
+
+  // CreatePayment defines the CreatePayment RPC.
+  rpc CreatePayment(MsgCreatePayment) returns (MsgCreatePaymentResponse);
+
+  // RefundPayment defines the RefundPayment RPC.
+  rpc RefundPayment(MsgRefundPayment) returns (MsgRefundPaymentResponse);
+}
+
+// MsgUpdateParams is the Msg/UpdateParams request type.
+message MsgUpdateParams {
+  option (cosmos.msg.v1.signer) = "authority";
+  option (amino.name) = "merchantchain/x/payment/MsgUpdateParams";
+
+  // authority is the address that controls the module (defaults to x/gov unless overwritten).
+  string authority = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // params defines the module parameters to update.
+
+  // NOTE: All parameters must be supplied.
+  Params params = 2 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}
+
+// MsgUpdateParamsResponse defines the response structure for executing a
+// MsgUpdateParams message.
+message MsgUpdateParamsResponse {}
+
+// MsgCreatePayment defines the MsgCreatePayment message.
+message MsgCreatePayment {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  uint64 merchant_id = 2;
+  cosmos.base.v1beta1.Coin amount = 3 [(gogoproto.nullable) = false];
+  string payer = 4 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+
+// MsgCreatePaymentResponse defines the MsgCreatePaymentResponse message.
+message MsgCreatePaymentResponse {
+  uint64 payment_id = 1;
+}
+
+// MsgRefundPayment defines the MsgRefundPayment message.
+message MsgRefundPayment {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  uint64 payment_id = 2;
+  string reason = 3;
+}
+
+// MsgRefundPaymentResponse defines the MsgRefundPaymentResponse message.
+message MsgRefundPaymentResponse {}

@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package stablecoinchain.vault.v1;
+
+import "amino/amino.proto";
+import "cosmos/base/query/v1beta1/pagination.proto";
+import "gogoproto/gogo.proto";
+import "google/api/annotations.proto";
+import "stablecoinchain/vault/v1/params.proto";
+import "stablecoinchain/vault/v1/vault.proto";
+
+option go_package = "stablecoin-chain/x/vault/types";
+
+// Query defines the gRPC querier service.
+service Query {
+  // Parameters queries the parameters of the module.
+  rpc Params(QueryParamsRequest) returns (QueryParamsResponse) {
+    option (google.api.http).get = "/stablecoin-chain/vault/v1/params";
+  }
+
+  // ListVault Queries a list of Vault items.
+  rpc GetVault(QueryGetVaultRequest) returns (QueryGetVaultResponse) {
+    option (google.api.http).get = "/stablecoin-chain/vault/v1/vault/{id}";
+  }
+
+  // ListVault defines the ListVault RPC.
+  rpc ListVault(QueryAllVaultRequest) returns (QueryAllVaultResponse) {
+    option (google.api.http).get = "/stablecoin-chain/vault/v1/vault";
+  }
+}
+
+// QueryParamsRequest is request type for the Query/Params RPC method.
+message QueryParamsRequest {}
+
+// QueryParamsResponse is response type for the Query/Params RPC method.
+message QueryParamsResponse {
+  // params holds all the parameters of this module.
+  Params params = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}
+
+// QueryGetVaultRequest defines the QueryGetVaultRequest message.
+message QueryGetVaultRequest {
+  uint64 id = 1;
+}
+
+// QueryGetVaultResponse defines the QueryGetVaultResponse message.
+message QueryGetVaultResponse {
+  Vault vault = 1 [(gogoproto.nullable) = false];
+}
+
+// QueryAllVaultRequest defines the QueryAllVaultRequest message.
+message QueryAllVaultRequest {
+  cosmos.base.query.v1beta1.PageRequest pagination = 1;
+}
+
+// QueryAllVaultResponse defines the QueryAllVaultResponse message.
+message QueryAllVaultResponse {
+  repeated Vault vault = 1 [(gogoproto.nullable) = false];
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}

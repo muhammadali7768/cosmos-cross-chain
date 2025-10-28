@@ -1,0 +1,18 @@
+syntax = "proto3";
+package merchantchain.payment.v1;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+import "merchantchain/payment/v1/params.proto";
+
+option go_package = "merchant-chain/x/payment/types";
+
+// GenesisState defines the payment module's genesis state.
+message GenesisState {
+  // params defines all the parameters of the module.
+  Params params = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+  string port_id = 2;
+}

@@ -1,0 +1,102 @@
+syntax = "proto3";
+
+package stablecoinchain.vault.v1;
+
+import "amino/amino.proto";
+import "cosmos/base/v1beta1/coin.proto";
+import "cosmos/msg/v1/msg.proto";
+import "cosmos_proto/cosmos.proto";
+import "gogoproto/gogo.proto";
+import "stablecoinchain/vault/v1/params.proto";
+
+option go_package = "stablecoin-chain/x/vault/types";
+
+// Msg defines the Msg service.
+service Msg {
+  option (cosmos.msg.v1.service) = true;
+
+  // UpdateParams defines a (governance) operation for updating the module
+  // parameters. The authority defaults to the x/gov module account.
+  rpc UpdateParams(MsgUpdateParams) returns (MsgUpdateParamsResponse);
+
+  // LockCollateral defines the LockCollateral RPC.
+  rpc LockCollateral(MsgLockCollateral) returns (MsgLockCollateralResponse);
+
+  // UnlockCollateral defines the UnlockCollateral RPC.
+  rpc UnlockCollateral(MsgUnlockCollateral) returns (MsgUnlockCollateralResponse);
+
+  // CreateVault defines the CreateVault RPC.
+  rpc CreateVault(MsgCreateVault) returns (MsgCreateVaultResponse);
+
+  // DeleteVault defines the DeleteVault RPC.
+  rpc DeleteVault(MsgDeleteVault) returns (MsgDeleteVaultResponse);
+}
+
+// MsgUpdateParams is the Msg/UpdateParams request type.
+message MsgUpdateParams {
+  option (cosmos.msg.v1.signer) = "authority";
+  option (amino.name) = "stablecoinchain/x/vault/MsgUpdateParams";
+
+  // authority is the address that controls the module (defaults to x/gov unless overwritten).
+  string authority = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // params defines the module parameters to update.
+
+  // NOTE: All parameters must be supplied.
+  Params params = 2 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}
+
+// MsgUpdateParamsResponse defines the response structure for executing a
+// MsgUpdateParams message.
+message MsgUpdateParamsResponse {}
+
+// MsgLockCollateral defines the MsgLockCollateral message.
+message MsgLockCollateral {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  uint64 vault_id = 2;
+  cosmos.base.v1beta1.Coin amount = 3 [(gogoproto.nullable) = false];
+}
+
+// MsgLockCollateralResponse defines the MsgLockCollateralResponse message.
+message MsgLockCollateralResponse {
+  uint64 vault_id = 1;
+}
+
+// MsgUnlockCollateral defines the MsgUnlockCollateral message.
+message MsgUnlockCollateral {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  uint64 vault_id = 2;
+  cosmos.base.v1beta1.Coin amount = 3 [(gogoproto.nullable) = false];
+}
+
+// MsgUnlockCollateralResponse defines the MsgUnlockCollateralResponse message.
+message MsgUnlockCollateralResponse {
+  uint64 vault_id = 1;
+}
+
+// MsgCreateVault defines the MsgCreateVault message.
+message MsgCreateVault {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  string collateral_denom = 2; // e.g. "token" or "stake"
+}
+
+// MsgCreateVaultResponse defines the MsgCreateVaultResponse message.
+message MsgCreateVaultResponse {
+  uint64 id = 1;
+}
+
+// MsgDeleteVault defines the MsgDeleteVault message.
+message MsgDeleteVault {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  uint64 id = 2;
+}
+
+// MsgDeleteVaultResponse defines the MsgDeleteVaultResponse message.
+message MsgDeleteVaultResponse {}

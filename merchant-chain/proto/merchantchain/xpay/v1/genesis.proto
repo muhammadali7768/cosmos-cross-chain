@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package merchantchain.xpay.v1;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+import "merchantchain/xpay/v1/params.proto";
+
+option go_package = "merchant-chain/x/xpay/types";
+
+// GenesisState defines the xpay module's genesis state.
+message GenesisState {
+  // params defines all the parameters of the module.
+  Params params = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+  string port_id = 2;
+}

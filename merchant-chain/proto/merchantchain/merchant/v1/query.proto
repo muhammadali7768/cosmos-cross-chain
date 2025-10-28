@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+package merchantchain.merchant.v1;
+
+import "amino/amino.proto";
+import "cosmos/base/query/v1beta1/pagination.proto";
+import "gogoproto/gogo.proto";
+import "google/api/annotations.proto";
+import "merchantchain/merchant/v1/merchant.proto";
+import "merchantchain/merchant/v1/params.proto";
+
+option go_package = "merchant-chain/x/merchant/types";
+
+// Query defines the gRPC querier service.
+service Query {
+  // Parameters queries the parameters of the module.
+  rpc Params(QueryParamsRequest) returns (QueryParamsResponse) {
+    option (google.api.http).get = "/merchant-chain/merchant/v1/params";
+  }
+
+  // ListMerchants Queries a list of ListMerchants items.
+  rpc ListMerchants(QueryListMerchantsRequest) returns (QueryListMerchantsResponse) {
+    option (google.api.http).get = "/merchant-chain/merchant/v1/list_merchants";
+  }
+
+  // GetMerchant Queries a list of GetMerchant items.
+  rpc GetMerchant(QueryGetMerchantRequest) returns (QueryGetMerchantResponse) {
+    option (google.api.http).get = "/merchant-chain/merchant/v1/get_merchant/{id}";
+  }
+}
+
+// QueryParamsRequest is request type for the Query/Params RPC method.
+message QueryParamsRequest {}
+
+// QueryParamsResponse is response type for the Query/Params RPC method.
+message QueryParamsResponse {
+  // params holds all the parameters of this module.
+  Params params = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}
+
+// QueryListMerchantsRequest defines the QueryListMerchantsRequest message.
+message QueryListMerchantsRequest {}
+
+// QueryListMerchantsResponse defines the QueryListMerchantsResponse message.
+message QueryListMerchantsResponse {
+  repeated Merchant merchants = 1;
+}
+
+// QueryGetMerchantRequest defines the QueryGetMerchantRequest message.
+message QueryGetMerchantRequest {
+  uint64 id = 1;
+}
+
+// QueryGetMerchantResponse defines the QueryGetMerchantResponse message.
+message QueryGetMerchantResponse {
+  Merchant merchant = 1;
+}

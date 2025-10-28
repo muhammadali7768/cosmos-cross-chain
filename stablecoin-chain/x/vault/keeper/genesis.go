@@ -1,0 +1,68 @@
+package keeper
+
+import (
+	"context"
+
+	"stablecoin-chain/x/vault/types"
+)
+
+// InitGenesis initializes the module's state from a provided genesis state.
+func (k Keeper) InitGenesis(ctx context.Context, genState types.GenesisState) error {
+	for _, elem := range genState.VaultList {
+		if err := k.Vault.Set(ctx, elem.Id, elem); err != nil {
+			return err
+		}
+	}
+
+	if err := k.VaultSeq.Set(ctx, genState.VaultCount); err != nil {
+		return err
+	}
+	for _, elem := range genState.VaultList {
+		if err := k.Vault.Set(ctx, elem.Id, elem); err != nil {
+			return err
+		}
+	}
+
+	if err := k.VaultSeq.Set(ctx, genState.VaultCount); err != nil {
+		return err
+	}
+
+	return k.Params.Set(ctx, genState.Params)
+}
+
+// ExportGenesis returns the module's exported genesis.
+func (k Keeper) ExportGenesis(ctx context.Context) (*types.GenesisState, error) {
+	var err error
+
+	genesis := types.DefaultGenesis()
+	genesis.Params, err = k.Params.Get(ctx)
+	if err != nil {
+		return nil, err
+	}
+	err = k.Vault.Walk(ctx, nil, func(key uint64, elem types.Vault) (bool, error) {
+		genesis.VaultList = append(genesis.VaultList, elem)
+		return false, nil
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	genesis.VaultCount, err = k.VaultSeq.Peek(ctx)
+	if err != nil {
+		return nil, err
+	}
+	err = k.Vault.Walk(ctx, nil, func(key uint64, elem types.Vault) (bool, error) {
+		genesis.VaultList = append(genesis.VaultList, elem)
+		return false, nil
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	genesis.VaultCount, err = k.VaultSeq.Peek(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	return genesis, nil
+}

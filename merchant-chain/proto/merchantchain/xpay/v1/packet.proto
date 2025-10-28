@@ -1,0 +1,29 @@
+syntax = "proto3";
+package merchantchain.xpay.v1;
+
+import "cosmos/base/v1beta1/coin.proto";
+import "cosmos_proto/cosmos.proto";
+import "gogoproto/gogo.proto";
+
+option go_package = "merchant-chain/x/xpay/types";
+
+// XpayPacketData defines the Xpay data packet.
+message XpayPacketData {
+  oneof packet {
+    NoData noData = 1;
+  }
+}
+
+// NoData defines an empty data packet.
+message NoData {}
+
+message PaymentPacketData {
+  uint64 payment_id = 1;
+  string payer = 2;
+  uint64 merchant_id = 3;
+  string stablecoin_address = 4 [
+    (cosmos_proto.scalar) = "cosmos.AddressString",
+    (gogoproto.jsontag) = "stablecoin_address"
+  ];
+  cosmos.base.v1beta1.Coin amount = 5 [(gogoproto.nullable) = false];
+}

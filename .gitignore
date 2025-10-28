@@ -1,0 +1,9 @@
+# Mnemonics and keys
+mnemonic.txt
+*.key
+*.env
+
+
+# IDE
+.vscode/
+.idea/
